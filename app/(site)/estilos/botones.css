@@ -33,7 +33,7 @@
   .oscuro .redondo, .dk .redondo { background: var(--bosque-superficie); color: var(--blanco); }
 
   /* Enlace de texto con flecha */
-  .lnk { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--bosque); transition: gap 0.15s ease-in-out, color 0.15s ease-in-out; }
+  .lnk { display: inline-flex; align-items: center; gap: 8px; padding-block: 12px; margin-block: -12px; font-size: 14px; font-weight: 600; color: var(--bosque); transition: gap 0.15s ease-in-out, color 0.15s ease-in-out; }
   .lnk::after { content: "→"; }
   .lnk:hover { gap: 12px; color: var(--naranja); }
   .dk .lnk, .oscuro .lnk { color: var(--blanco); }

@@ -104,7 +104,7 @@
   .persona-logros li { font-size: 14px; line-height: 1.5; color: var(--sobre-oscuro); padding-block: 10px; border-top: 1px solid var(--linea-oscura); }
   .persona-formacion { align-self: end; display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--linea-oscura); font-size: 13px; line-height: 1.5; color: var(--sobre-oscuro-2); }
   .persona-enlaces { display: flex; gap: 16px; }
-  .persona-enlaces a { font-size: 13px; font-weight: 600; color: var(--blanco); transition: color 0.15s ease-in-out; }
+  .persona-enlaces a { display: inline-block; padding-block: 12px; margin-block: -12px; font-size: 13px; font-weight: 600; color: var(--blanco); transition: color 0.15s ease-in-out; }
   .persona-enlaces a:hover { color: var(--naranja-claro); }
 
   /* Teaser confidencial: maqueta horizontal de una página, compacta */

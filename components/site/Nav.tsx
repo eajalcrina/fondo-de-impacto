@@ -46,15 +46,24 @@ export function Nav() {
   /* Atributo de idioma del documento al cambiar de página dentro del sitio */
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
-  /* Se oculta al bajar y vuelve al subir */
+  /* Se oculta al bajar y vuelve al subir; al saltar a una sección con un enlace queda visible, para que la sección no quede separada del borde */
   useEffect(() => {
+    let fijo = 0;
     const onScroll = () => {
       const y = window.scrollY;
-      setOculto(y > 120 && y > ultimo.current);
+      setOculto(Date.now() > fijo && y > 120 && y > ultimo.current);
       ultimo.current = y;
     };
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.("a[href*='#']");
+      if (a) { fijo = Date.now() + 1500; setOculto(false); }
+    };
+    const onHash = () => { fijo = Date.now() + 1500; setOculto(false); };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    document.addEventListener("click", onClick);
+    window.addEventListener("hashchange", onHash);
+    if (window.location.hash) onHash();
+    return () => { window.removeEventListener("scroll", onScroll); document.removeEventListener("click", onClick); window.removeEventListener("hashchange", onHash); };
   }, []);
 
   /* Escape cierra el menú y el foco va al botón de cerrar al abrir */
@@ -91,7 +100,7 @@ export function Nav() {
       <div className={`velo-menu${abierto ? " abierto" : ""}`} onClick={() => setAbierto(false)} aria-hidden="true" />
       <div id="menu-principal" className={`panel-menu${abierto ? " abierto" : ""}`} role="dialog" aria-modal="true" aria-label={t.principal} aria-hidden={!abierto}>
         <div className="panel-foto">
-          <Image key={foto} src={foto} alt="" fill sizes="50vw" />
+          {abierto && <Image key={foto} src={foto} alt="" fill sizes="50vw" />}
         </div>
         <div className="panel-cuerpo">
           <button ref={cerrar} type="button" className="panel-cerrar" onClick={() => setAbierto(false)}>

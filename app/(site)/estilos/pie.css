@@ -20,10 +20,12 @@
   .paises li svg { align-self: center; }
   .paises svg { width: 10px; height: 10px; color: var(--blanco); }
   .arriba { font-size: 13px; font-weight: 600; line-height: 1.2; }
+  /* Objetivos táctiles de 44 px sin cambiar el aspecto: relleno vertical compensado con margen negativo */
+  .arriba, .pie-menu a { display: inline-block; padding-block: 12px; margin-block: -12px; }
   .arriba:hover, .pie-menu a:hover, .legal a:hover { color: var(--naranja-claro); }
   .pie-enlaces { align-items: flex-start; padding-bottom: 24px; }
   .pie-legal { padding-top: 24px; border-top: 0; }
-  .pie-menu { display: flex; flex-wrap: wrap; gap: 8px 24px; max-width: 760px; }
+  .pie-menu { display: flex; flex-wrap: wrap; gap: 20px 24px; max-width: 760px; }
   .pie-menu a { overflow-wrap: anywhere; }
   /* Aviso legal: una idea por línea, a todo lo ancho */
   .legal { display: grid; gap: 2px; width: 100%; font-size: 12.5px; line-height: 1.6; color: var(--sobre-oscuro-2); }
