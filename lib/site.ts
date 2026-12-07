@@ -33,6 +33,12 @@ export type Persona = {
   linkedin: string;
   /** Web personal; con ella el schema usa el mismo @id que el resto de sus webs. */
   web?: string;
+  /** Misma página en inglés, para /en. */
+  webEn?: string;
+  /** Portada de la web personal cuando `web` apunta a una página interior: da el @id y va en sameAs. */
+  webInicio?: string;
+  /** El enlace a su web lleva nombre y cargo («Lorenzo Ortiz, COO y co-fundador») en vez de «Web». */
+  enlaceConNombre?: boolean;
   /** Foto y perfiles que publica su web, para que buscadores e IAs lo traten como una sola entidad. */
   imagenWeb?: string;
   perfiles?: string[];
@@ -48,12 +54,12 @@ export function personaSchema(p: Persona) {
   if (!p.web) return { "@type": "Person", name: p.nombre, jobTitle: p.cargo, sameAs: [p.linkedin] };
   return {
     "@type": "Person",
-    "@id": `${p.web}/#person`,
+    "@id": `${p.webInicio ?? p.web}/#person`,
     name: p.nombre,
     url: p.web,
     ...(p.imagenWeb ? { image: p.imagenWeb } : {}),
     jobTitle: p.cargo,
-    sameAs: [p.web, p.linkedin, ...(p.perfiles ?? [])],
+    sameAs: [p.web, ...(p.webInicio ? [p.webInicio] : []), p.linkedin, ...(p.perfiles ?? [])],
   };
 }
 
@@ -92,7 +98,10 @@ export const EQUIPO: Persona[] = [
     foco: "Operación del fondo, Bootcamp y plataforma",
     foto: "/img/equipo/lorenzo-ortiz.jpg",
     linkedin: "https://www.linkedin.com/in/lorenzoortiz/",
-    web: "https://lorenzoortiz.co",
+    web: "https://lorenzoortiz.co/trayectoria",
+    webEn: "https://lorenzoortiz.co/en/trayectoria",
+    webInicio: "https://lorenzoortiz.co",
+    enlaceConNombre: true,
     bio: "Más de 13 años en operaciones industriales, proyectos de inversión y bionegocios, con una trayectoria en los grupos Breca y Gloria y como COO de Cotton Nation y Neofibers. Ha acompañado a más de 100 organizaciones en su preparación para la inversión.",
     logros: [
       "Ha evaluado USD 85 MM de CAPEX industrial en proyectos de 7 países",

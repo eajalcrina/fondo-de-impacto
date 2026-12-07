@@ -47,7 +47,7 @@ export function TeamFull({ lang = "es" }: { lang?: Lang }) {
             <span>{x.formacion}</span>
             <span className="persona-enlaces">
               <a href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              {p.web && <a href={p.web} target="_blank" rel="noopener">Web</a>}
+              {p.web && <a href={(lang === "en" && p.webEn) || p.web} target="_blank" rel="noopener">{p.enlaceConNombre ? `${p.nombre}, ${x.cargo}` : "Web"}</a>}
             </span>
           </div>
         </article>
