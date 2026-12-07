@@ -24,7 +24,7 @@ const T: Record<Lang, {
 }> = {
   es: {
     foto: "Mazorcas de cacao", rotulo: "Pasaporte de Inversión", titulo: "Un solo perfil para más de 50 fondos de impacto",
-    acceso: "Solicitar acceso al Pasaporte", fondos: "Ver fondos para mi empresa",
+    acceso: "Solicitar acceso al Pasaporte", fondos: "Ver cuántos fondos calzan con mi empresa",
     asi: "Así ven los fondos a tu empresa", asiX: "Una página anónima con los indicadores que un analista revisa primero: tracción, márgenes, historial de repago e impacto. El Pasaporte no tiene costo para tu empresa.",
     gana: "Qué ganas con el Pasaporte de Inversión",
     beneficios: [
@@ -55,7 +55,7 @@ const T: Record<Lang, {
   },
   en: {
     foto: "Cacao pods", rotulo: "Investment Passport", titulo: "One profile for more than 50 impact funds",
-    acceso: "Request access to the Passport", fondos: "See funds for my company",
+    acceso: "Request access to the Passport", fondos: "See how many funds match my company",
     asi: "How funds see your company", asiX: "An anonymous one-pager with the indicators an analyst checks first: traction, margins, repayment track record and impact. The Passport is free for your company.",
     gana: "What you get from the Investment Passport",
     beneficios: [
@@ -114,17 +114,6 @@ export function Pasaporte({ lang }: { lang: Lang }) {
         </div>
       </div></section>
 
-      <section className="seccion claro" id="buscador"><div className="wrap">
-        <h2 className="d2 seccion-titulo">{t.cuantas}</h2>
-        <Finder />
-      </div></section>
-
-      <section className="seccion claro" id="mapa"><div className="wrap">
-        <h2 className="d2 seccion-titulo">{t.mapa}</h2>
-        <CapitalMap />
-        <p className="method">{t.metodo}</p>
-      </div></section>
-
       <section className="seccion"><div className="wrap">
         <h2 className="d2 seccion-titulo">{t.despues}</h2>
         <ol className="tarjetas t4">
@@ -159,6 +148,17 @@ export function Pasaporte({ lang }: { lang: Lang }) {
             { name: "rubro", label: c.rubro, type: "select", options: RUBROS, half: true },
           ]}
         />
+      </div></section>
+
+      <section className="seccion claro" id="buscador"><div className="wrap">
+        <h2 className="d2 seccion-titulo">{t.cuantas}</h2>
+        <Finder />
+      </div></section>
+
+      <section className="seccion claro" id="mapa"><div className="wrap">
+        <h2 className="d2 seccion-titulo">{t.mapa}</h2>
+        <CapitalMap />
+        <p className="method">{t.metodo}</p>
       </div></section>
 
       <section className="sec final"><div className="wrap">

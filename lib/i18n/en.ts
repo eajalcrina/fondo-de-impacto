@@ -28,7 +28,7 @@ export const en: Textos = {
     soluciones: [
       { href: "/en/bootcamp", t: "Capital Raising Bootcamp", d: "Eight weeks to get ready to raise capital" },
       { href: "/en/passport", t: "Investment Passport", d: "One profile to reach more than 50 funds" },
-      { href: "/en/companies", t: "Direct financing", d: "For companies with a repayment track record" },
+      { href: "/en/companies#financiamiento", t: "Direct financing", d: "For companies with a repayment track record" },
     ],
   },
   inicio: {
@@ -37,19 +37,18 @@ export const en: Textos = {
       rotulo: "Impact capital in Peru and Colombia",
       titulo: "Capital for Latin America’s impact companies",
       bajada: "If your company already has traction, we prepare you to raise capital and introduce you to the funds that can finance you.",
-      cta: "See funds for my company",
+      cta: "See how many funds match my company",
       inversionista: "I’m an investor",
       foto: "Amazon river at sunset with a canoe",
       bajar: "Skip to content",
     },
     empresas: {
       titulo: "For companies",
-      bootcamp: { t: "Capital Raising Bootcamp", href: "/en/bootcamp", foto: "/img/h17.jpg", alt: "Company teams working in a workshop" },
+      bootcamp: { t: "Capital Raising Bootcamp", d: "Eight weeks to get ready to raise capital", href: "/en/bootcamp", foto: "/img/h17.jpg", alt: "Company teams working in a workshop" },
       cohorte: { rotulo: "Next cohort", titulo: "Is your company ready to raise capital?", cta: "Apply to the Bootcamp" },
       bloques: [
-        { t: "Investment Passport", href: "/en/passport", foto: "/img/rl/mapa.jpg", alt: "Hand marking a map of the territory" },
-        { t: "Direct financing", href: "/en/companies", foto: "/img/rl/entrega-cosecha.jpg", alt: "Harvest delivery in the field" },
-        { t: "Fund finder", href: "/en/passport#buscador", foto: "/img/rl/cacao-manos.jpg", alt: "Open cacao pod in a producer’s hands" },
+        { t: "Investment Passport", d: "One profile to reach more than 50 funds", href: "/en/passport", foto: "/img/rl/mapa.jpg", alt: "Hand marking a map of the territory" },
+        { t: "Direct financing", d: "For companies with a repayment track record", href: "/en/companies#financiamiento", foto: "/img/rl/entrega-cosecha.jpg", alt: "Harvest delivery in the field" },
       ],
     },
     capital: {
@@ -76,6 +75,7 @@ export const en: Textos = {
       cta: "See the portfolio",
     },
     organizaciones: { titulo: "Organizations we have worked with" },
+    cierre: { titulo: "Let’s talk", cta: "Book a meeting" },
   },
   portafolio: {
     meta: "Fondo de Impacto’s portfolio, with companies such as Cotton Nation, Endemics, Rare by, GreenProd and Ecovive. Revenue of USD 26 M in 2025, 28% more than in 2024.",
@@ -96,7 +96,7 @@ export const en: Textos = {
       { icono: "brote", mas: true, valor: "10", texto: "companies in our portfolio" },
     ],
     empresas: { rotulo: "Investments", titulo: "Selected portfolio companies" },
-    cierre: { titulo: "Want to see the portfolio in detail?", texto: "We share metrics, financial statements and the active round in a private conversation, under a confidentiality agreement.", cta: "Book a meeting" },
+    cierre: { titulo: "Want to see the portfolio in detail?", texto: "We share metrics, financial statements and the active round in a private conversation, under a confidentiality agreement.", cta: "Book an investment meeting" },
   },
   comun: {
     masDe: "more than",

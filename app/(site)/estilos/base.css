@@ -63,7 +63,7 @@
   }
   /* Panel claro: superficie arena con radio de tarjeta (blanco dentro de secciones arena) */
   .rule { background: var(--arena); border-radius: var(--radio-tarjeta); padding: 28px; display: grid; gap: 16px; align-content: start; }
-  .rule.l { background: var(--blanco); border: 1px solid var(--linea-2); }
+  .rule.l { background: var(--blanco); }
   .tint .rule, .arena .rule { background: var(--blanco); }
 
   /* Superficie oscura: bosque profundo con texto blanco */

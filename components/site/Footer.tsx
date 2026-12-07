@@ -21,7 +21,7 @@ export function Footer({ lang = "es" }: { lang?: Lang }) {
   const enlaces = [
     { href: ruta(lang, "/bootcamp"), t: t.bootcamp },
     { href: ruta(lang, "/pasaporte"), t: t.pasaporte },
-    { href: ruta(lang, "/empresas"), t: t.financiamiento },
+    { href: ruta(lang, "/empresas#financiamiento"), t: t.financiamiento },
     { href: ruta(lang, "/inversionistas"), t: d.nav.inversionistas },
     { href: ruta(lang, "/portafolio"), t: d.nav.portafolio },
     { href: ruta(lang, "/nosotros"), t: d.nav.nosotros },

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/site/Hero";
 import { Cifras } from "@/components/site/Cifras";
-import { Clave } from "@/components/site/Clave";
 import { SITE, PORTAFOLIO } from "@/lib/site";
 import { dic, ruta, type Lang } from "@/lib/i18n";
 
@@ -14,7 +13,7 @@ export function Portafolio({ lang }: { lang: Lang }) {
     <div className="portada oscuro interior">
       <Hero slides={[{ src: "/img/h03.jpg", cap: t.heroe.foto }]}>
         <span className="eyebrow">{t.heroe.rotulo}</span>
-        <h1 className="d1"><Clave partes={t.heroe.titulo} /></h1>
+        <h1 className="d1">{t.heroe.titulo.join("")}</h1>
         <p className="lead">{t.heroe.bajada}</p>
         <div className="cta-row"><Link className="btn btn-p" href={ruta(lang, "/inversionistas")}>{t.heroe.cta}</Link></div>
       </Hero>

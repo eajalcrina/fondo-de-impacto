@@ -17,7 +17,7 @@
   .interior .seccion.claro .lnk { color: var(--bosque); }
   .interior .seccion.claro .lnk:hover { color: var(--naranja); }
   .interior .seccion.claro .rule { background: var(--blanco); }
-  .interior .seccion.claro + .seccion.claro { margin-top: 0; padding-top: 0; }
+  .interior .seccion.claro + .seccion.claro { margin-top: 0; }
   .interior .seccion.claro + .final { margin-top: 0; }
 
   /* Tarjetas en superficie: número o rótulo, título y texto */

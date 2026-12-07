@@ -15,7 +15,7 @@ const TX = {
     } as Record<string, string>,
     consultar: "Consultar", para: "Consulta para", enviar: "Enviar consulta", gracias: `Gracias. Recibimos tu consulta y te escribimos ${SITE.respuesta}.`,
     nombre: "Nombre completo", org: "Organización", correo: "Correo", celular: "Celular", necesitas: "¿Qué necesitas?",
-    conversar: "¿Prefieres conversar?", agenda: "Agenda una reunión",
+    conversar: "¿Prefieres conversar?", agenda: "Agendar reunión de inversión",
   },
   en: {
     texto: {
@@ -25,7 +25,7 @@ const TX = {
     } as Record<string, string>,
     consultar: "Get in touch", para: "Inquiry from", enviar: "Send inquiry", gracias: "Thank you. We received your inquiry and will write to you within 24 hours.",
     nombre: "Full name", org: "Organization", correo: "Email", celular: "Mobile", necesitas: "What do you need?",
-    conversar: "Prefer to talk?", agenda: "Book a meeting",
+    conversar: "Prefer to talk?", agenda: "Book an investment meeting",
   },
 };
 

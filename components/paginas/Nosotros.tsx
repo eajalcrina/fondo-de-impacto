@@ -36,13 +36,13 @@ export function Nosotros({ lang }: { lang: Lang }) {
       <Hero slides={[{ src: "/img/comunidad.jpg", cap: t.foto }]} posicion="50% 50%">
         <span className="eyebrow">{t.rotulo}</span>
         <Words as="h1" className="d1" text={t.titulo} />
-        <p className="lead">{t.bajada}</p>
+        <p className="lead"><a className="enlace-texto" href="https://redesignlab.org" target="_blank" rel="noopener">Redesign Lab</a>{t.bajada.replace(/^Redesign Lab/, "")}</p>
       </Hero>
 
       <section className="seccion"><div className="wrap">
         <h2 className="d2 seccion-titulo">{t.hacemos}</h2>
         <div className="tarjetas t3">
-          {t.lineas.map(([a, b], i) => <article key={a} className="tarjeta"><span className="tarjeta-n">0{i + 1}</span><h3 className="tarjeta-t">{a}</h3><p className="tarjeta-x">{b}</p></article>)}
+          {t.lineas.map(([a, b]) => <article key={a} className="tarjeta"><h3 className="tarjeta-t">{a}</h3><p className="tarjeta-x">{b}</p></article>)}
         </div>
       </div></section>
 

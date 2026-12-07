@@ -76,7 +76,7 @@ export function Nav() {
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [abierto]);
 
-  const inv = path === "/inversionistas" || path === "/en/investors";
+  const inv = ["/inversionistas", "/en/investors", "/portafolio", "/en/portfolio"].includes(path);
   const cal = inv ? SITE.calInversionistas : SITE.calEmpresas;
   const agendar = (lugar: string) => track("cta_calendar", { location: lugar, calendario: inv ? "inversionistas" : "empresas" });
   const clase = ["nav", "claro", oculto && !abierto ? "oculto" : ""].filter(Boolean).join(" ");

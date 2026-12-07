@@ -27,7 +27,7 @@ export const es = {
     soluciones: [
       { href: "/bootcamp", t: "Bootcamp de Levantamiento de Capital", d: "Ocho semanas para salir a levantar capital" },
       { href: "/pasaporte", t: "Pasaporte de Inversión", d: "Un perfil para llegar a más de 50 fondos" },
-      { href: "/empresas", t: "Financiamiento directo", d: "Para empresas con historial de repago" },
+      { href: "/empresas#financiamiento", t: "Financiamiento directo", d: "Para empresas con historial de repago" },
     ],
   },
   inicio: {
@@ -36,19 +36,18 @@ export const es = {
       rotulo: "Capital de impacto en Perú y Colombia",
       titulo: "Capital para las empresas de impacto de América Latina",
       bajada: "Si tu empresa ya demostró tracción, te preparamos para levantar capital y te presentamos a los fondos que pueden financiarte.",
-      cta: "Ver fondos para mi empresa",
+      cta: "Ver cuántos fondos calzan con mi empresa",
       inversionista: "Soy inversionista",
       foto: "Río amazónico al atardecer con una canoa",
       bajar: "Ir al contenido",
     },
     empresas: {
       titulo: "Para empresas",
-      bootcamp: { t: "Bootcamp de Levantamiento de Capital", href: "/bootcamp", foto: "/img/h17.jpg", alt: "Equipos de empresas trabajando en un taller" },
+      bootcamp: { t: "Bootcamp de Levantamiento de Capital", d: "Ocho semanas para salir a levantar capital", href: "/bootcamp", foto: "/img/h17.jpg", alt: "Equipos de empresas trabajando en un taller" },
       cohorte: { rotulo: "Próxima cohorte", titulo: "¿Tu empresa está lista para levantar capital?", cta: "Postular al Bootcamp" },
       bloques: [
-        { t: "Pasaporte de Inversión", href: "/pasaporte", foto: "/img/rl/mapa.jpg", alt: "Mano marcando un mapa del territorio" },
-        { t: "Financiamiento directo", href: "/empresas", foto: "/img/rl/entrega-cosecha.jpg", alt: "Entrega de cosecha en el campo" },
-        { t: "Buscador de fondos", href: "/pasaporte#buscador", foto: "/img/rl/cacao-manos.jpg", alt: "Mazorca de cacao abierta en manos de un productor" },
+        { t: "Pasaporte de Inversión", d: "Un perfil para llegar a más de 50 fondos", href: "/pasaporte", foto: "/img/rl/mapa.jpg", alt: "Mano marcando un mapa del territorio" },
+        { t: "Financiamiento directo", d: "Para empresas con historial de repago", href: "/empresas#financiamiento", foto: "/img/rl/entrega-cosecha.jpg", alt: "Entrega de cosecha en el campo" },
       ],
     },
     capital: {
@@ -75,6 +74,7 @@ export const es = {
       cta: "Ver el portafolio",
     },
     organizaciones: { titulo: "Organizaciones con las que hemos trabajado" },
+    cierre: { titulo: "Conversemos", cta: "Agendar reunión" },
   },
   portafolio: {
     meta: "Portafolio de Fondo de Impacto, con empresas como Cotton Nation, Endemics, Rare by, GreenProd y Ecovive. Facturó USD 26 MM en 2025, 28% más que en 2024.",
@@ -94,8 +94,8 @@ export const es = {
       { icono: "alza", mas: false, valor: "28%", texto: "crecimiento de la facturación frente a 2024" },
       { icono: "brote", mas: true, valor: "10", texto: "empresas en nuestro portafolio" },
     ],
-    empresas: { rotulo: "Inversiones", titulo: "Algunas de las empresas más relevantes de nuestro portafolio" },
-    cierre: { titulo: "¿Quieres ver el portafolio en detalle?", texto: "Compartimos métricas, estados financieros y la ronda activa en una conversación privada, bajo acuerdo de confidencialidad.", cta: "Agendar reunión" },
+    empresas: { rotulo: "Inversiones", titulo: "Algunas empresas de nuestro portafolio" },
+    cierre: { titulo: "¿Quieres ver el portafolio en detalle?", texto: "Compartimos métricas, estados financieros y la ronda activa en una conversación privada, bajo acuerdo de confidencialidad.", cta: "Agendar reunión de inversión" },
   },
   comun: {
     masDe: "más de",

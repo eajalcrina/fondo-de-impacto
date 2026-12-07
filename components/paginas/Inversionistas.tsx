@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { Hero } from "@/components/site/Hero";
 import { Words } from "@/components/site/Words";
 import { TeamMini } from "@/components/site/Team";
 import { SITE } from "@/lib/site";
-import type { Lang } from "@/lib/i18n";
+import { dic, ruta, type Lang } from "@/lib/i18n";
 
 export const META = {
   es: { title: "Inversionistas", description: "Inversión paciente en empresas de impacto de América Latina, con due diligence financiero y ESG y reporte mensual." },
@@ -18,11 +19,10 @@ const T: Record<Lang, {
 }> = {
   es: {
     foto: "Pescador artesanal en la costa peruana", rotulo: "Inversionistas", titulo: "Inversión paciente en empresas de impacto de América Latina",
-    bajada: "Canalizamos capital privado hacia empresas de Perú y Colombia con historial de repago.", agendar: "Agendar una reunión de inversión",
+    bajada: "Canalizamos capital privado hacia empresas de Perú y Colombia con historial de repago.", agendar: "Agendar reunión de inversión",
     porque: "Por qué invertimos en estas empresas",
     tesis: [
-      ["Son rentables antes de tener un perfil de inversión", "Muchas empresas de impacto de Perú y Colombia ya son rentables cuando el capital tradicional todavía no las identifica. Les suele faltar un perfil de inversión bien construido."],
-      ["Complementamos a otros fondos", "Financiamos a empresas que ya repagaron a otros fondos de impacto."],
+      ["Son rentables antes de tener un perfil de inversión", "Muchas empresas de impacto de Perú y Colombia ya son rentables cuando el capital tradicional todavía no las identifica."],
     ],
     estructura: "Cómo se estructura la inversión",
     terminos: [
@@ -70,8 +70,7 @@ const T: Record<Lang, {
     bajada: "We channel private capital to companies in Peru and Colombia with a repayment track record.", agendar: "Book an investment meeting",
     porque: "Why we invest in these companies",
     tesis: [
-      ["Profitable before they have an investment profile", "Many impact companies in Peru and Colombia are already profitable when traditional capital has yet to notice them. They usually lack a well-built investment profile."],
-      ["We complement other funds", "We finance companies that have already repaid other impact funds."],
+      ["Profitable before they have an investment profile", "Many impact companies in Peru and Colombia are already profitable when traditional capital has yet to notice them."],
     ],
     estructura: "How the investment is structured",
     terminos: [
@@ -125,14 +124,12 @@ export function Inversionistas({ lang }: { lang: Lang }) {
         <span className="eyebrow">{t.rotulo}</span>
         <Words as="h1" className="d1" text={t.titulo} />
         <p className="lead">{t.bajada}</p>
-        <div className="cta-row"><a className="btn btn-p" href={SITE.calInversionistas} target="_blank" rel="noopener noreferrer">{t.agendar}</a></div>
+        <div className="cta-row"><a className="btn btn-p" href={SITE.calInversionistas} target="_blank" rel="noopener noreferrer">{t.agendar}</a><Link className="lnk" href={ruta(lang, "/portafolio")}>{dic(lang).inicio.portafolio.cta}</Link></div>
       </Hero>
 
       <section className="seccion"><div className="wrap">
         <h2 className="d2 seccion-titulo">{t.porque}</h2>
-        <div className="tarjetas">
-          {t.tesis.map(([a, b]) => <article key={a} className="tarjeta"><h3 className="tarjeta-t">{a}</h3><p className="tarjeta-x">{b}</p></article>)}
-        </div>
+        {t.tesis.map(([a, b]) => <article key={a} className="tarjeta"><h3 className="tarjeta-t">{a}</h3><p className="tarjeta-x">{b}</p></article>)}
       </div></section>
 
       <section className="seccion"><div className="wrap">
