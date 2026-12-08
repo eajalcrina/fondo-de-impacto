@@ -12,13 +12,13 @@ const slug = (n: string) => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 function persona(p: Persona, lang: Lang) {
   return {
     "@type": "Person",
-    "@id": p.web ? `${p.web}/#person` : `${SITE.url}/nosotros#${slug(p.nombre)}`,
+    "@id": p.web ? `${p.webInicio ?? p.web}/#person` : `${SITE.url}/nosotros#${slug(p.nombre)}`,
     name: p.nombre,
-    url: p.web ?? `${SITE.url}${ruta(lang, "/nosotros")}`,
+    url: (lang === "en" && p.webEn) || p.web || `${SITE.url}${ruta(lang, "/nosotros")}`,
     image: p.imagenWeb ?? `${SITE.url}${p.foto}`,
     jobTitle: lang === "en" ? p.en.cargo : p.cargo,
     worksFor: { "@id": `${SITE.url}/#organization` },
-    sameAs: [p.web, p.linkedin, ...(p.perfiles ?? [])].filter(Boolean),
+    sameAs: [p.web, p.webInicio, p.linkedin, ...(p.perfiles ?? [])].filter(Boolean),
   };
 }
 
