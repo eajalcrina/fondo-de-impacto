@@ -8,10 +8,11 @@ import { SITE } from "@/lib/site";
 import { catalogo } from "@/lib/catalogo";
 import fuentes from "@/lib/fuentes.json";
 import { ruta, type Lang } from "@/lib/i18n";
+import { ld, migas } from "@/lib/jsonld";
 
 export const META = {
-  es: { title: "Bootcamp de Levantamiento de Capital", description: `Ocho semanas de preparación para la inversión para empresas de impacto. Inicio: ${SITE.cohorte.inicio.toLowerCase()}. ${SITE.cohorte.cupos} cupos.` },
-  en: { title: "Capital Raising Bootcamp", description: `Eight weeks of hands-on investment readiness for impact companies. Starts ${SITE.cohorteEn.inicio}. ${SITE.cohorte.cupos} seats.` },
+  es: { title: "Bootcamp de Levantamiento de Capital", description: `Bootcamp de Levantamiento de Capital: ocho semanas, virtual y 1:1, para empresas de impacto. Inicio: ${SITE.cohorte.inicio.toLowerCase()}. ${SITE.cohorte.cupos} cupos. ${SITE.cohorte.precio}.` },
+  en: { title: "Capital Raising Bootcamp", description: `Capital Raising Bootcamp: eight weeks, online and one-on-one, for impact companies. Starts ${SITE.cohorteEn.inicio}. ${SITE.cohorte.cupos} seats. Price: ${SITE.cohorte.precio}.` },
 };
 
 const C = SITE.cohorte;
@@ -83,6 +84,13 @@ export function Bootcamp({ lang }: { lang: Lang }) {
   const { PAISES, RUBROS, RANGOS_OPC } = catalogo(lang);
   return (
     <div className="portada oscuro interior">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(migas(lang, "/bootcamp", META[lang].title))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld({
+        "@context": "https://schema.org", "@type": "Course", name: META[lang].title, description: META[lang].description, inLanguage: "es",
+        url: `${SITE.url}${ruta(lang, "/bootcamp")}`, provider: { "@id": `${SITE.url}/#organization` },
+        offers: { "@type": "Offer", price: C.precioUSD, priceCurrency: "USD", category: "Paid", url: `${SITE.url}${ruta(lang, "/bootcamp")}#postular` },
+        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", startDate: C.inicioISO, duration: "P8W", maximumAttendeeCapacity: C.cupos },
+      })} />
       <Hero slides={[{ src: "/img/h17.jpg", cap: t.foto }]}>
         <span className="eyebrow">{t.rotulo}</span>
         <Words as="h1" className="d1" text={t.titulo} />

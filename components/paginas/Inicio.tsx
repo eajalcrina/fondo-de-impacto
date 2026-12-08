@@ -71,8 +71,8 @@ export function Inicio({ lang }: { lang: Lang }) {
           <Link className="lnk" href={ruta(lang, "/portafolio")}>{t.portafolio.cta}</Link>
         </div>
         <div className="bloques">
-          <Bloque ancho={8} href={ruta(lang, "/portafolio")} titulo={p1.nombre} sub={q(p1)} foto={p1.foto} alt={`${p1.nombre}, ${q(p1).toLowerCase()}`} />
-          <Bloque href={ruta(lang, "/portafolio")} titulo={p2.nombre} sub={q(p2)} foto={p2.foto} alt={`${p2.nombre}, ${q(p2).toLowerCase()}`} />
+          <Bloque ancho={8} href={ruta(lang, "/portafolio")} titulo={p1.nombre} sub={q(p1)} foto={p1.foto} alt={`${p1.nombre}: ${q(p1)}`} />
+          <Bloque href={ruta(lang, "/portafolio")} titulo={p2.nombre} sub={q(p2)} foto={p2.foto} alt={`${p2.nombre}: ${q(p2)}`} />
         </div>
       </div></section>
 

@@ -50,3 +50,18 @@ export function alternosEn(rutaEs: string) {
   const enPath = ruta("en", rutaEs);
   return { canonical: enPath, languages: { "es-PE": rutaEs, en: enPath, "x-default": rutaEs } };
 }
+
+const OG = {
+  es: { locale: "es_PE", alternateLocale: ["en_US"], img: "/og.jpg", alt: "Fondo de Impacto: capital para las empresas de impacto de América Latina" },
+  en: { locale: "en_US", alternateLocale: ["es_PE"], img: "/og-en.jpg", alt: "Fondo de Impacto: capital for Latin America’s impact companies" },
+};
+
+/** Canonical, hreflang y Open Graph con la URL propia de cada página. */
+export function enlaces(lang: Lang, rutaEs: string) {
+  const o = OG[lang];
+  return {
+    alternates: lang === "en" ? alternosEn(rutaEs) : alternos(rutaEs),
+    openGraph: { type: "website" as const, siteName: "Fondo de Impacto", locale: o.locale, alternateLocale: o.alternateLocale, url: ruta(lang, rutaEs), images: [{ url: o.img, width: 1200, height: 630, alt: o.alt }] },
+    twitter: { card: "summary_large_image" as const, images: [o.img] },
+  };
+}

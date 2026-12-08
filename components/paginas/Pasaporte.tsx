@@ -8,10 +8,11 @@ import { CapitalMap } from "@/components/site/CapitalMap";
 import { SITE } from "@/lib/site";
 import { catalogo } from "@/lib/catalogo";
 import { ruta, type Lang } from "@/lib/i18n";
+import { ld, migas } from "@/lib/jsonld";
 
 export const META = {
   es: { title: "Pasaporte de Inversión", description: "Un solo perfil para más de 50 fondos de impacto. Revisa cuántas fuentes de capital hay para tu empresa y solicita acceso al Pasaporte de Inversión." },
-  en: { title: "Investment Passport", description: "One profile for more than 50 impact funds. See how many capital sources fit your company and request access to the Investment Passport." },
+  en: { title: "Investment Passport", description: "One profile for more than 50 impact funds. See how many impact capital sources fit your company and request access to the Investment Passport, at no cost." },
 };
 
 type Par = [string, string];
@@ -93,6 +94,11 @@ export function Pasaporte({ lang }: { lang: Lang }) {
   const { PAISES, RUBROS } = catalogo(lang);
   return (
     <div className="portada oscuro interior">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(migas(lang, "/pasaporte", META[lang].title))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld({
+        "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang,
+        mainEntity: t.preguntas.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      })} />
       <Hero slides={[{ src: "/img/h04.jpg", cap: t.foto }]}>
         <span className="eyebrow">{t.rotulo}</span>
         <Words as="h1" className="d1" text={t.titulo} />

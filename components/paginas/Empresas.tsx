@@ -3,10 +3,11 @@ import { Hero } from "@/components/site/Hero";
 import { Words } from "@/components/site/Words";
 import { SITE } from "@/lib/site";
 import { ruta, type Lang } from "@/lib/i18n";
+import { ld, migas } from "@/lib/jsonld";
 
 export const META = {
   es: { title: "Para empresas", description: "Del diagnóstico al capital: buscador de fondos, Bootcamp de Levantamiento de Capital y financiamiento directo para empresas de impacto en Perú y Colombia." },
-  en: { title: "For companies", description: "From diagnostic to capital: fund finder, Capital Raising Bootcamp and direct financing for impact companies in Peru and Colombia." },
+  en: { title: "For companies", description: "From diagnostic to capital: fund finder, Capital Raising Bootcamp, Investment Passport and direct financing for impact companies in Peru and Colombia." },
 };
 
 const T = {
@@ -37,6 +38,7 @@ export function Empresas({ lang }: { lang: Lang }) {
   const t = T[lang];
   return (
     <div className="portada oscuro interior">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(migas(lang, "/empresas", META[lang].title))} />
       <Hero slides={[{ src: "/img/rl/productor.jpg", cap: t.foto }]}>
         <span className="eyebrow">{t.rotulo}</span>
         <Words as="h1" className="d1" text={t.titulo} />

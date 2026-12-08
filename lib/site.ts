@@ -12,6 +12,9 @@ export const SITE = {
     precio: "USD 1,800",
     precioAnticipado: "USD 1,450",
     fechaAnticipado: "15 de diciembre de 2026",
+    /** Datos para buscadores. */
+    inicioISO: "2027-02-01",
+    precioUSD: 1800,
   },
   /** La misma cohorte en inglés. */
   cohorteEn: {

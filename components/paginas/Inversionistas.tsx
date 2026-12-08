@@ -1,3 +1,4 @@
+import { ld, migas } from "@/lib/jsonld";
 import Link from "next/link";
 import { Hero } from "@/components/site/Hero";
 import { Words } from "@/components/site/Words";
@@ -6,8 +7,8 @@ import { SITE } from "@/lib/site";
 import { dic, ruta, type Lang } from "@/lib/i18n";
 
 export const META = {
-  es: { title: "Inversionistas", description: "Inversión paciente en empresas de impacto de América Latina, con due diligence financiero y ESG y reporte mensual." },
-  en: { title: "Investors", description: "Patient capital for impact companies in Latin America, with financial and ESG due diligence and monthly reporting." },
+  es: { title: "Inversionistas", description: "Inversión paciente en empresas de impacto de Perú y Colombia con historial de repago: instrumento de deuda, garantía hipotecaria y reporte mensual." },
+  en: { title: "Investors", description: "Patient capital for impact companies in Peru and Colombia with a repayment track record: debt instrument, loans secured by a mortgage and monthly reporting." },
 };
 
 type Par = [string, string];
@@ -120,6 +121,7 @@ export function Inversionistas({ lang }: { lang: Lang }) {
   const t = T[lang];
   return (
     <div className="portada oscuro interior">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(migas(lang, "/inversionistas", META[lang].title))} />
       <Hero slides={[{ src: "/img/rl/pescador.jpg", cap: t.foto }]} posicion="50% 8%">
         <span className="eyebrow">{t.rotulo}</span>
         <Words as="h1" className="d1" text={t.titulo} />

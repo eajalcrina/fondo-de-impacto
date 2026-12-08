@@ -78,7 +78,7 @@ export const en: Textos = {
     cierre: { titulo: "Let’s talk", cta: "Book a meeting" },
   },
   portafolio: {
-    meta: "Fondo de Impacto’s portfolio, with companies such as Cotton Nation, Endemics, Rare by, GreenProd and Ecovive. Revenue of USD 26 M in 2025, 28% more than in 2024.",
+    meta: "Fondo de Impacto’s portfolio, with companies such as Cotton Nation, Endemics, Rare by, GreenProd and Ecovive. USD 26 M revenue in 2025, 28% more than in 2024.",
     heroe: {
       rotulo: "Portfolio",
       titulo: ["Impact companies already ", "growing", " with our capital"],

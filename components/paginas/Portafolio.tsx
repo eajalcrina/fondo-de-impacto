@@ -1,3 +1,4 @@
+import { ld, migas } from "@/lib/jsonld";
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/site/Hero";
@@ -11,6 +12,7 @@ export function Portafolio({ lang }: { lang: Lang }) {
   const q = (p: (typeof PORTAFOLIO)[number]) => (lang === "en" ? p.queEn : p.que);
   return (
     <div className="portada oscuro interior">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(migas(lang, "/portafolio", t.heroe.rotulo))} />
       <Hero slides={[{ src: "/img/h03.jpg", cap: t.heroe.foto }]}>
         <span className="eyebrow">{t.heroe.rotulo}</span>
         <h1 className="d1">{t.heroe.titulo.join("")}</h1>
@@ -28,7 +30,7 @@ export function Portafolio({ lang }: { lang: Lang }) {
         <div className="portafolio">
           {PORTAFOLIO.map((p) => (
             <article key={p.nombre} className="ficha">
-              <div className="ficha-foto"><Image src={p.foto} alt={`${p.nombre}, ${q(p).toLowerCase()}`} fill sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" /></div>
+              <div className="ficha-foto"><Image src={p.foto} alt={`${p.nombre}: ${q(p)}`} fill sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" /></div>
               <div className="ficha-cuerpo"><h3>{p.nombre}</h3><p>{q(p)}</p></div>
             </article>
           ))}

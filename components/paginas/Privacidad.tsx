@@ -2,8 +2,8 @@ import { SITE } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 
 export const META = {
-  es: { title: "Política de privacidad", description: "Cómo Fondo de Impacto trata los datos personales que recibe a través de este sitio." },
-  en: { title: "Privacy policy", description: "How Fondo de Impacto handles the personal data it receives through this site." },
+  es: { title: "Política de privacidad", description: "Cómo Fondo de Impacto trata los datos personales que recibe por este sitio: qué datos recoge, para qué los usa, cuánto tiempo los conserva y tus derechos." },
+  en: { title: "Privacy policy", description: "How Fondo de Impacto handles the personal data it receives through this site: what it collects, what it is used for, how long it is kept and your rights." },
 };
 
 /** Política de privacidad. */

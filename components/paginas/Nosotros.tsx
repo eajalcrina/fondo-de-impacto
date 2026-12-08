@@ -1,3 +1,4 @@
+import { ld, migas } from "@/lib/jsonld";
 import { Hero } from "@/components/site/Hero";
 import { Words } from "@/components/site/Words";
 import { TeamFull } from "@/components/site/Team";
@@ -33,6 +34,7 @@ export function Nosotros({ lang }: { lang: Lang }) {
   const t = T[lang];
   return (
     <div className="portada oscuro interior">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(migas(lang, "/nosotros", META[lang].title))} />
       <Hero slides={[{ src: "/img/comunidad.jpg", cap: t.foto }]} posicion="50% 50%">
         <span className="eyebrow">{t.rotulo}</span>
         <Words as="h1" className="d1" text={t.titulo} />
