@@ -21,6 +21,10 @@
   label.consent input[type="checkbox"]:checked::after { content: ""; width: 10px; height: 5px; border-left: 2px solid var(--blanco); border-bottom: 2px solid var(--blanco); transform: translateY(-1px) rotate(-45deg); }
   label.consent input[type="checkbox"]:focus-visible { outline: 2px solid var(--bosque); outline-offset: 2px; }
   .lead-form textarea { min-height: 96px; resize: vertical; }
+  /* En celular, ningún campo se ensancha por su opción más larga y los botones largos parten línea */
+  .lead-form > *, .fform > *, .frow > *, .lead-form label, .fform label { min-width: 0; }
+  .lead-form select, .fform select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+  .lead-form .btn, .fform .btn { white-space: normal; text-align: center; max-width: 100%; }
   .lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus, .fform input:focus, .fform select:focus { outline: 2px solid var(--bosque); outline-offset: 1px; border-color: var(--bosque); }
   .lead-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .consent a { text-decoration: underline; }
@@ -92,7 +96,7 @@
   .tiles span { font-size: 13px; color: var(--t2); line-height: 1.4; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block: 36px 28px; }
   .filters .lbl { font-size: 13px; font-weight: 500; color: var(--t2); margin-right: 6px; }
-  .fbtn { font: inherit; font-size: 14px; font-weight: 500; color: var(--t2); background: var(--blanco); border: 1px solid var(--linea-2); padding: 8px 16px; border-radius: var(--radio-pildora); cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+  .fbtn { font: inherit; font-size: 14px; font-weight: 500; color: var(--t2); background: var(--blanco); border: 1px solid var(--linea-2); min-height: 44px; padding: 8px 16px; border-radius: var(--radio-pildora); cursor: pointer; transition: border-color 0.15s, color 0.15s; }
   .fbtn:hover { border-color: var(--naranja); color: var(--naranja); }
   .fbtn.on { background: var(--lienzo); border-color: var(--lienzo); color: var(--blanco); }
   .charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }

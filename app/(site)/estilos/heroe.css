@@ -1,8 +1,9 @@
 /* Cabeceras: la de páginas internas (texto a la izquierda y foto mediana a la derecha) y la clara del 404. */
 @layer componentes {
   .intro { background: var(--lienzo); color: var(--blanco); padding-block: 48px 8px; }
-  .intro-in { display: grid; gap: 32px; align-items: start; }
-  .intro-texto { display: grid; gap: 16px; align-content: start; }
+  .intro-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+  .intro-in > * { min-width: 0; }
+  .intro-texto { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
   .intro-texto h1 { max-width: 18ch; }
   .intro-texto .eyebrow { color: var(--sobre-oscuro-2); }
   .intro-texto .lead { color: var(--sobre-oscuro); max-width: 52ch; }

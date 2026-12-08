@@ -8,6 +8,8 @@
     white-space: nowrap; cursor: pointer;
     transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
   }
+  /* En celular el texto largo del botón baja de línea en vez de salirse */
+  @media (max-width: 479px) { .btn { white-space: normal; text-align: center; max-width: 100%; padding-block: 10px; } }
   .btn:focus-visible { outline: 2px solid var(--bosque); outline-offset: 2px; }
   /* Principal: naranja de la marca, solo para la acción más importante */
   .btn-p { background: var(--naranja); color: var(--blanco); }

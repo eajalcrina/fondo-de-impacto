@@ -10,7 +10,7 @@
   .portada-heroe img { object-fit: cover; }
   /* Velo que funde la foto con el lienzo: sube de forma gradual y termina en el verde exacto de la sección siguiente, sin línea de corte */
   .portada-heroe::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(13, 28, 25, 0) 35%, rgba(13, 28, 25, 0.35) 55%, rgba(13, 28, 25, 0.72) 72%, rgba(13, 28, 25, 0.92) 86%, var(--lienzo) 100%); }
-  .portada-heroe-texto { position: relative; z-index: 1; width: 100%; display: grid; gap: 16px; padding-bottom: 72px; }
+  .portada-heroe-texto { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 72px; }
   .portada-heroe-texto h1 { max-width: 20ch; }
   .portada-heroe-texto .lead { color: var(--sobre-oscuro); max-width: 52ch; }
   .portada-heroe-texto .eyebrow { color: var(--sobre-oscuro); }
@@ -85,6 +85,10 @@
   /* Cifras en bloques de superficie */
   .cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (min-width: 640px) { .cifras { gap: var(--sep); } }
+  /* En celular, dos columnas con cifra y relleno más compactos para que nada se salga de la tarjeta */
+  .cifra-item { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  @media (max-width: 639px) { .cifras .cifra-item { padding: 18px 14px 20px; } .cifras .cifra-item .cifra { font-size: 22px; } .cifras .cifra-item > span:last-child { font-size: 13px; } }
+  @media (max-width: 379px) { .cifras .cifra-item .cifra { font-size: 20px; } }
   @media (min-width: 640px) { .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .cifra-item { display: grid; gap: 10px; align-content: start; padding: 28px 28px 32px; background: var(--bosque-superficie); border-radius: var(--radio-tarjeta); }

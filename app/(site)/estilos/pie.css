@@ -21,7 +21,7 @@
   .paises svg { width: 10px; height: 10px; color: var(--blanco); }
   .arriba { font-size: 13px; font-weight: 600; line-height: 1.2; }
   /* Objetivos táctiles de 44 px sin cambiar el aspecto: relleno vertical compensado con margen negativo */
-  .arriba, .pie-menu a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .arriba, .pie-menu a { display: inline-block; padding-block: 14px; margin-block: -14px; }
   .arriba:hover, .pie-menu a:hover, .legal a:hover { color: var(--naranja-claro); }
   .pie-enlaces { align-items: flex-start; padding-bottom: 24px; }
   .pie-legal { padding-top: 24px; border-top: 0; }
