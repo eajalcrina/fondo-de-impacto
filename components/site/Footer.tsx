@@ -25,6 +25,7 @@ export function Footer({ lang = "es" }: { lang?: Lang }) {
     { href: ruta(lang, "/inversionistas"), t: d.nav.inversionistas },
     { href: ruta(lang, "/portafolio"), t: d.nav.portafolio },
     { href: ruta(lang, "/nosotros"), t: d.nav.nosotros },
+    ...(lang === "es" ? [{ href: "/preguntas", t: "Preguntas" }] : []),
   ];
   return (
     <footer className="foot">

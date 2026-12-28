@@ -1,0 +1,36 @@
+/* Sección /preguntas: índice, texto de lectura con tablas, y fuentes al pie. */
+@layer paginas {
+  .preguntas-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sep); }
+  @media (min-width: 900px) { .preguntas-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .preguntas-lista a:hover { color: var(--naranja-claro); }
+  .preguntas-lista .tarjeta { position: relative; }
+  .preguntas-lista .tarjeta-t a::after { content: ""; position: absolute; inset: 0; }
+
+  .doc-autor { font-size: 14px; color: var(--sobre-oscuro-2); }
+  .doc-autor a { color: var(--blanco); text-decoration: underline; text-underline-offset: 3px; }
+
+  .doc { max-width: 760px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .doc h2 { font-size: clamp(25px, 1.33rem + 0.975vw, 33px); font-weight: 500; line-height: 1.2; margin-top: 32px; }
+  .doc h2:first-child { margin-top: 0; }
+  .doc ul { list-style: disc; padding-left: 20px; display: grid; gap: 8px; }
+  .doc a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .doc a:hover { color: var(--terracota); }
+  .doc-origen { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--linea-2); font-size: 14px; color: var(--t2); }
+
+  .doc-tabla { overflow-x: auto; background: var(--blanco); border-radius: var(--radio-tarjeta); padding: 20px 24px; margin-block: 8px; }
+  .doc-tabla table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+  .doc-tabla caption { text-align: left; font-size: 16px; font-weight: 500; padding-bottom: 12px; }
+  .doc-tabla th, .doc-tabla td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-top: 1px solid var(--linea); font-weight: 400; }
+  .doc-tabla thead th { vertical-align: bottom; border-top: 0; font-weight: 500; color: var(--t2); }
+  .doc-tabla tbody th { font-weight: 500; }
+  .doc-tabla th:last-child, .doc-tabla td:last-child { padding-right: 0; }
+  .doc-tabla .numerica { min-width: 520px; }
+  .doc-tabla .numerica th:not(:first-child), .doc-tabla .numerica td { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .doc-pie { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .doc-pie ul { display: grid; gap: 12px; margin-top: 16px; font-size: 14px; line-height: 1.6; color: var(--sobre-oscuro); }
+  .doc-pie li { overflow-wrap: anywhere; }
+  .doc-pie a { color: var(--blanco); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .doc-pie a:hover { color: var(--naranja-claro); }
+  @media (min-width: 900px) { .doc-pie { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 64px; } }
+}

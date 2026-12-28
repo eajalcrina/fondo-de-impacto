@@ -65,3 +65,9 @@ export function enlaces(lang: Lang, rutaEs: string) {
     twitter: { card: "summary_large_image" as const, images: [o.img] },
   };
 }
+
+/** Lo mismo para páginas que solo existen en español: sin pares de idioma. */
+export function enlacesEs(rutaEs: string) {
+  const e = enlaces("es", rutaEs);
+  return { ...e, alternates: { canonical: rutaEs }, openGraph: { ...e.openGraph, alternateLocale: undefined } };
+}

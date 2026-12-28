@@ -111,7 +111,7 @@ Si el título o el subtítulo ya dice lo que hay en la sección, el texto que lo
 - 16-11-2026: se comparan cuatro recortes de foto (hoja, anillo, pendiente y ventana). Recomendado: anillo, que sale del isotipo. Elegido por el dueño: anillo, cuidando que el arco no corte caras.
 
 ## 8. Plantillas para contenido en serie
-- Ninguna por ahora.
+- Preguntas (`/preguntas/[slug]`, 28-12-2026): los textos viven en `lib/preguntas.ts` y la vista en `components/paginas/Pregunta.tsx`. Solo en español.
 
 ## 9. Estructura del código
 - Archivo de tokens: `app/(site)/estilos/tokens.css`. Capas: `tokens, fundamento, componentes, paginas, utilidades` (el nombre `base` lo reserva Tailwind).

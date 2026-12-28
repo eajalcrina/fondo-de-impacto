@@ -2,6 +2,7 @@ import fuentes from "@/lib/fuentes.json";
 import { SITE, EQUIPO, PORTAFOLIO } from "@/lib/site";
 import { dic } from "@/lib/i18n";
 import { DEFINICION } from "@/lib/jsonld";
+import { PREGUNTAS, preguntaHref } from "@/lib/preguntas";
 
 export const dynamic = "force-static";
 
@@ -34,6 +35,10 @@ ${crecimiento ? `- ${crecimiento.valor} de ${crecimiento.texto}\n` : ""}- ${F.le
 - [Inversionistas](${SITE.url}/inversionistas): tesis, estructura de la inversión, riesgos y proceso
 - [Portafolio](${SITE.url}/portafolio): empresas y resultados
 - [Nosotros](${SITE.url}/nosotros): Redesign Lab y el equipo
+
+## Preguntas
+
+${PREGUNTAS.map((p) => `- [${p.pregunta}](${SITE.url}${preguntaHref(p.slug)}): ${p.respuesta.join(" ")}`).join("\n")}
 
 ## Optional
 
